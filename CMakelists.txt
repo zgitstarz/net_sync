@@ -1,0 +1,32 @@
+cmake_minimum_required(VERSION 4.0)
+
+project(net_async)
+
+
+
+set(Boost_USE_STATIC_LIBS ON)
+set(BOOST_ROOT "C:/boost/")
+find_package(Boost REQUIRED )
+
+
+set(SERVER_SRC 
+server/server.cpp 
+server/server.h
+)
+
+set(CLIENT_SRC 
+client/client.cpp
+client/client.h
+)
+
+
+add_executable(server ${SERVER_SRC})
+
+target_include_directories(server PRIVATE ${Boost_INCLUDE_DIRS})
+
+
+
+add_executable(client ${CLIENT_SRC})
+
+target_include_directories(client PRIVATE ${Boost_INCLUDE_DIRS})
+
