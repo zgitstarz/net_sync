@@ -12,6 +12,7 @@ find_package(Boost REQUIRED )
 set(SERVER_SRC 
 server/server.cpp 
 server/server.h
+server/net_ops.cpp
 )
 
 set(CLIENT_SRC 
